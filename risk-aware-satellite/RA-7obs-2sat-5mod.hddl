@@ -1,0 +1,79 @@
+(define
+	(problem RA-6obs_1sat_3mod)
+	(:domain  satellite2)
+	(:objects
+		GroundStation0 - calib_direction
+		Star5 - image_direction
+		Phenomenon0 - image_direction
+		Phenomenon1 - image_direction
+		Phenomenon2 - image_direction
+		Phenomenon3 - image_direction
+		Phenomenon4 - image_direction
+		Phenomenon6 - image_direction
+		instrument01 - instrument
+		instrument02 - instrument
+		instrument03 - instrument
+		instrument04 - instrument
+		instrument05 - instrument
+	;;	instrument06 - instrument
+		thermograph - mode
+		x_ray - mode
+		hd_video - mode
+		infrared - mode
+		ld_video - mode
+	;;	mode5 - mode
+		satellite0 - satellite
+		satellite1 - satellite
+		;;satellite2 - satellite
+
+
+	)
+	(:htn
+		:parameters ()
+		:subtasks (and
+		 (task0 (do_observation Phenomenon4 thermograph))
+		 (task1 (do_observation Star5 x_ray))
+		 (task2 (do_observation Phenomenon2 hd_video))
+		 (task3 (do_observation Phenomenon0 ld_video))
+		 (task4 (do_observation Phenomenon1 hd_video))
+		 (task5 (do_observation Phenomenon6 infrared))
+		 (task6 (do_observation Phenomenon3 ld_video))
+		)
+		:ordering (and
+			(task1 < task0)
+        	(task2 < task1)
+        	(task3 < task2)
+        	(task4 < task3)
+        	(task5 < task4)
+        	(task6 < task5)
+		)
+	)
+	(:init
+		(on_board instrument01 satellite1)
+		(supports instrument01 thermograph)
+		(calibration_target instrument01 GroundStation0)
+		(on_board instrument02 satellite0)
+		(supports instrument02 x_ray)
+		(calibration_target instrument02 GroundStation0)
+		(on_board instrument03 satellite0)
+		(supports instrument03 hd_video)
+		(calibration_target instrument03 GroundStation0)
+		(on_board instrument04 satellite1)
+		(supports instrument04 infrared)
+		(calibration_target instrument04 GroundStation0)
+		(on_board instrument05 satellite1)
+		(supports instrument05 ld_video)
+		(calibration_target instrument05 GroundStation0)
+	;;	(on_board instrument06 satellite0)
+	;;	(supports instrument06 mode5)
+	;;	(calibration_target instrument06 GroundStation0)
+		(power_avail satellite0)
+		(pointing satellite0 Phenomenon6)
+		(power_avail satellite1)
+		(pointing satellite1 Phenomenon6)
+	;;	(power_avail satellite2)
+	;;	(pointing satellite2 Phenomenon6)
+
+
+	)
+)

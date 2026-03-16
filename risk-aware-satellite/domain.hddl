@@ -1,0 +1,378 @@
+(define (domain satellite2)
+	(:requirements :typing :hierachie)
+	(:types
+		calib_direction - direction
+		image_direction - direction
+		instrument
+		mode
+		satellite
+	)
+	(:predicates
+		(calibrated ?arg0 - instrument)
+		(calibration_target ?arg0 - instrument ?arg1 - calib_direction)
+		(have_image ?arg0 - image_direction ?arg1 - mode)
+		(on_board ?arg0 - instrument ?arg1 - satellite)
+		(pointing ?arg0 - satellite ?arg1 - direction)
+		(power_avail ?arg0 - satellite)
+  		(power_on ?arg0 - instrument)
+		(supports ?arg0 - instrument ?arg1 - mode)
+
+        ;; risk aware addition below
+		(overloads ?arg0 - instrument ?arg1 - satellite)
+		(overloaded ?arg1 - satellite)
+		(superloads ?arg0 - instrument ?arg1 - satellite)
+		(superloaded ?arg1 - satellite)
+	)
+
+	(:task activate_instrument
+		:parameters (?ai_s - satellite ?ai_i - instrument)
+		:precondition ()
+		:effect ()
+	)
+
+	(:task auto_calibrate
+		:parameters (?ac_s - satellite ?ac_i - instrument)
+		:precondition ()
+		:effect ()
+	)
+
+	(:task do_observation
+		:parameters (?do_d - image_direction ?do_m - mode)
+		:precondition ()
+		:effect ()
+	)
+
+	(:method method0
+		:parameters (?id - image_direction ?i - instrument ?m - mode ?s - satellite ?d - direction)
+		:task (do_observation ?id ?m)
+		:subtasks (and
+		 (task0 (activate_instrument ?s ?i))
+		 (task1 (turn_to ?s ?id ?d))
+		 (task2 (take_image ?s ?id ?i ?m))
+		)
+		:ordering (and
+			(task0 < task1)
+			(task1 < task2)
+		)
+		:constraints (and
+			(sortof ?id - image_direction)
+			(not (= ?id ?d))
+		)
+	)
+
+	(:method method1
+		:parameters (?id - image_direction ?i - instrument ?m - mode ?s - satellite ?d - direction)
+		:task (do_observation ?id ?m)
+		:subtasks (and
+		 (task0 (turn_to ?s ?id ?d))
+		 (task1 (take_image ?s ?id ?i ?m))
+		)
+		:ordering (and
+			(task0 < task1)
+		)
+		:constraints (and
+			(sortof ?id - image_direction)
+			(not (= ?id ?d))
+		)
+	)
+
+	(:method method2
+		:parameters (?s - satellite ?id - image_direction ?i - instrument ?m - mode)
+		:task (do_observation ?id ?m)
+		:subtasks (and
+		 (task0 (activate_instrument ?s ?i))
+		 (task1 (take_image ?s ?id ?i ?m))
+		)
+		:ordering (and
+			(task0 < task1)
+		)
+	)
+
+	(:method method3
+		:parameters (?s - satellite ?id - image_direction ?i - instrument ?m - mode)
+		:task (do_observation ?id ?m)
+		:subtasks (and
+		 (task0 (take_image ?s ?id ?i ?m))
+		)
+	)
+
+	(:method method4
+		:parameters (?s - satellite ?i1 - instrument ?i2 - instrument)
+		:task (activate_instrument ?s ?i1)
+		:subtasks (and
+		 (task0 (switch_off ?i2 ?s))
+		 (task1 (switch_on ?i1 ?s))
+		 (task2 (auto_calibrate ?s ?i1))
+		)
+		:ordering (and
+			(task0 < task1)
+			(task1 < task2)
+		)
+		:constraints (and
+			(not (= ?i2 ?i1))
+		)
+	)
+
+	(:method method4_overload
+		:parameters (?s - satellite ?i1 - instrument ?i2 - instrument ?i3 - instrument)
+		:task (activate_instrument ?s ?i1)
+		:subtasks (and
+		 (task0 (switch_off_overload ?i2 ?i3 ?s))
+		 (task1 (switch_on ?i1 ?s))
+		 (task2 (auto_calibrate ?s ?i1))
+		)
+		:ordering (and
+			(task0 < task1)
+			(task1 < task2)
+		)
+		:constraints (and
+			(not (= ?i2 ?i1))
+			;---Ebaa
+			 (not (= ?i2 ?i3))
+		)
+	)
+
+	(:method method4_superload
+		:parameters (?s - satellite ?i1 - instrument ?i2 - instrument ?i3 - instrument)
+		:task (activate_instrument ?s ?i1)
+		:subtasks (and
+		 (task0 (switch_off_superload ?i2 ?i3 ?s))
+		 (task1 (switch_on ?i1 ?s))
+		 (task2 (auto_calibrate ?s ?i1))
+		)
+		:ordering (and
+			(task0 < task1)
+			(task1 < task2)
+		)
+		:constraints (and
+			(not (= ?i2 ?i1))
+			;---Ebaa
+            (not (= ?i2 ?i3))
+		)
+	)
+
+	(:method method5
+		:parameters (?s - satellite ?i - instrument)
+		:task (activate_instrument ?s ?i)
+		:subtasks (and
+		 (task0 (switch_on ?i ?s))
+		 (task1 (auto_calibrate ?s ?i))
+		)
+		:ordering (and
+			(task0 < task1)
+		)
+	)
+
+	(:method method5_overload
+		:parameters (?s - satellite ?i - instrument)
+		:task (activate_instrument ?s ?i)
+		:subtasks (and
+		 (task0 (overload ?i ?s))
+		 (task1 (auto_calibrate ?s ?i))
+		)
+		:ordering (and
+			(task0 < task1)
+		)
+	)
+
+	(:method method5_superload
+		:parameters (?s - satellite ?i - instrument)
+		:task (activate_instrument ?s ?i)
+		:subtasks (and
+		 (task0 (superload ?i ?s))
+		 (task1 (auto_calibrate ?s ?i))
+		)
+		:ordering (and
+			(task0 < task1)
+		)
+	)
+
+	(:method method6
+		:parameters (?s - satellite ?i - instrument ?cd - calib_direction ?d - direction)
+		:task (auto_calibrate ?s ?i)
+		:subtasks (and
+		 (task0 (turn_to ?s ?cd ?d))
+		 (task1 (calibrate ?s ?i ?cd))
+		)
+		:ordering (and
+			(task0 < task1)
+		)
+		:constraints (and
+			(sortof ?cd - calib_direction)
+			(not (= ?cd ?d))
+		)
+	)
+
+	(:method method7
+		:parameters (?s - satellite ?i - instrument ?cd - calib_direction)
+		:task (auto_calibrate ?s ?i)
+		:subtasks (and
+		 (task0 (calibrate ?s ?i ?cd))
+		)
+	)
+
+	(:action calibrate
+		:parameters (?c_s - satellite ?c_i - instrument ?c_d - calib_direction)
+		:precondition 
+			(and
+				(on_board ?c_i ?c_s)
+				(calibration_target ?c_i ?c_d)
+				(pointing ?c_s ?c_d)
+				(power_on ?c_i)
+			)
+		:effect
+			(and
+				(calibrated ?c_i)
+			)
+		:costdist (or (1(15)))
+	)
+
+	(:action switch_off
+		:parameters (?sof_i - instrument ?sof_s - satellite)
+		:precondition 
+			(and
+				(on_board ?sof_i ?sof_s)
+				(power_on ?sof_i)
+				(not (overloaded ?sof_s))
+			)
+		:effect
+			(and
+				(not (power_on ?sof_i))
+				(power_avail ?sof_s)
+			)
+		:costdist (or (1(15)))
+	)
+
+	(:action switch_off_overload
+		:parameters (?sof_i - instrument ?sof_i2 - instrument ?sof_s - satellite)
+		:precondition 
+			(and
+				(on_board ?sof_i ?sof_s)
+				(on_board ?sof_i2 ?sof_s)
+				(power_on ?sof_i)
+				(overloaded ?sof_s)
+				(overloads ?sof_i2 ?sof_s)
+
+			)
+		:effect
+			(and
+				(not (power_on ?sof_i))
+				(not (power_on ?sof_i2))
+				(not (overloaded ?sof_s))
+				(not (overloads ?sof_i2 ?sof_s))
+				(power_avail ?sof_s)
+			)
+		:costdist (or (1(15)))
+	)
+
+	(:action switch_off_superload
+		:parameters (?sof_i - instrument ?sof_i2 - instrument ?sof_i3 - instrument ?sof_s - satellite)
+		:precondition 
+			(and
+				(on_board ?sof_i ?sof_s)
+				(on_board ?sof_i2 ?sof_s)
+				(power_on ?sof_i)
+				(overloaded ?sof_s)
+				(overloads ?sof_i2 ?sof_s)
+				(superloaded ?sof_s)
+				(superloads ?sof_i3 ?sof_s)
+
+			)
+		:effect
+			(and
+				(not (power_on ?sof_i))
+				(not (power_on ?sof_i2))
+				(not (power_on ?sof_i3))
+				(not (overloaded ?sof_s))
+				(not (overloads ?sof_i2 ?sof_s))
+				(not (superloaded ?sof_s))
+				(not (superloads ?sof_i3 ?sof_s))
+				(power_avail ?sof_s)
+			)
+		:costdist (or (1(15)))
+	)
+
+	(:action switch_on
+		:parameters (?so_i - instrument ?so_s - satellite)
+		:precondition 
+			(and
+				(on_board ?so_i ?so_s)
+				(power_avail ?so_s)
+			)
+		:effect
+			(and
+				(power_on ?so_i)
+				(not (calibrated ?so_i))
+				(not (power_avail ?so_s))
+			)
+		:costdist (or (1(15)))
+	)
+
+	(:action overload
+		:parameters (?so_i - instrument ?so_s - satellite)
+		:precondition 
+			(and
+				(on_board ?so_i ?so_s)
+				(not (overloaded ?so_s))
+				(not (power_avail ?so_s))
+			)
+		:effect
+			(and
+				(power_on ?so_i)
+				(overloaded ?so_s)
+				(overloads ?so_i ?so_s)
+				(not (calibrated ?so_i))
+			)
+		:costdist (or (0.99(15)) (0.01(100)))
+	)
+
+	(:action superload
+		:parameters (?so_i - instrument ?so_s - satellite)
+		:precondition 
+			(and
+				(on_board ?so_i ?so_s)
+				(overloaded ?so_s)
+				(not (power_avail ?so_s))
+				(not (superloaded ?so_s))
+			)
+		:effect
+			(and
+				(power_on ?so_i)
+				(superloaded ?so_s)
+				(superloads ?so_i ?so_s)
+				(not (calibrated ?so_i))
+			)
+		:costdist (or (0.95(15)) (0.05(400)))
+	)
+
+	(:action take_image
+		:parameters (?ti_s - satellite ?ti_d - image_direction ?ti_i - instrument ?ti_m - mode)
+		:precondition 
+			(and
+				(calibrated ?ti_i)
+				(pointing ?ti_s ?ti_d)
+				(on_board ?ti_i ?ti_s)
+				(power_on ?ti_i)
+				(supports ?ti_i ?ti_m)
+			)
+		:effect
+			(and
+				(have_image ?ti_d ?ti_m)
+			)
+		:costdist (or (1(15)))
+	)
+
+	(:action turn_to
+		:parameters (?t_s - satellite ?t_d_new - direction ?t_d_prev - direction)
+		:precondition 
+			(and
+				(pointing ?t_s ?t_d_prev)
+			)
+		:effect
+			(and
+				(pointing ?t_s ?t_d_new)
+				(not (pointing ?t_s ?t_d_prev))
+			)
+		:costdist (or (1(15)))
+	)
+)

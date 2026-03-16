@@ -1,0 +1,56 @@
+(define 
+	(problem av-p)
+	(:domain av)
+
+;---------------- Facts -----------------------
+	(:objects
+		v0 - vehicle
+		s - loc
+		l1 - loc
+		l2 - loc
+		l3 - loc
+		l4 - loc
+		l5 - loc
+		e - loc
+		construction - stillobs
+		pedestriancrossing - movingobs
+	)
+
+;--------------- Initial State -----------------
+	(:htn 
+		:parameters () 
+		:ordered-subtasks (and
+			(task1  (drive v0 s e))
+		)
+	)
+	(:init
+		(connected s l1)
+		(connected s l3)
+		(connected l1 l3)
+		(connected l1 l4)
+		(connected l3 l4)
+		(connected l4 e)
+		(connected e l4)
+		(connected l1 l2)
+		(connected l2 l4)
+		(connected l3 l5)
+		(connected l5 l4)
+		(clearroad s l1)
+		(clearroad s l3)
+		(clearroad l1 l3)
+		(in-inc construction l2)
+		(in-inc pedestriancrossing l5)
+		(clearroad l4 e)
+		(badroad l4 e)
+		(fueled v0)
+;		(clearstillinc l3 l4)
+;		(clearmovinginc l1 l4)
+;		(clearstillinc l4 e)
+;        (clearmovinginc l4 e)
+		(in v0 s)
+;		(started v0)
+;		(engine-speed v0 low)
+	)
+
+
+)

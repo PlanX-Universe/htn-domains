@@ -1,0 +1,453 @@
+    (define (domain self-driving-car)
+    (:requirements :negative-preconditions 
+      :hierarchy
+	  :typing
+	  :method-preconditions
+    )
+
+
+    (:types
+        vehicle - object
+        obstacle - object
+        stillobs - obstacle
+        movingobs - obstacle
+        loc - object
+        road - object
+        station - object
+        ;-EA: should be removed
+        speed - object
+    )
+
+
+      (:constants
+        		high - speed
+        		medium - speed
+        		low - speed
+        )
+
+
+    (:predicates
+        (connected ?l1 ?l2 - loc)
+        (activated_esp ?v - vehicle)
+        (highspeed ?v - vehicle)
+        (onlights ?v - vehicle)
+        (onlights ?v - vehicle)
+        (EngineOn ?v - vehicle)
+        (clearroad ?l1 ?l2 - loc)
+        (clearroadlong ?l1 ?l2 - loc)
+        (clearroadshort ?l1 ?l2 - loc)
+        (clearroadshortcut ?l1 ?l2 - loc)
+        (fueled ?v - vehicle)
+        (in ?v - vehicle ?l1 - loc)
+        (in-inc ?inc - obstacle ?l1 - loc)
+        (badroad ?l1 ?l2 - loc)
+
+
+    )
+
+
+    (:task drive
+        :parameters (?v - vehicle ?l1 ?l2 - loc)
+    )
+
+
+    (:task move_step
+        :parameters (?v - vehicle ?l1 ?l2 - loc)
+    )
+
+    (:task handle_incidents
+        :parameters (?v - vehicle ?l1 ?l2 - loc)
+    )
+
+    (:task handle_roadcond
+        :parameters (?v - vehicle ?l1 ?l2 - loc)
+    )
+
+    (:task start_up
+        :parameters (?v - vehicle)
+    )
+
+    (:task turn_on
+        :parameters (?v - vehicle)
+    )
+
+
+
+    (:method m_startup_0
+        :parameters (?v - vehicle)
+        :task (start_up ?v)
+        :precondition (and (not (EngineOn ?v))
+        :ordered-subtasks (and (startup ?v) )
+                      )
+
+
+    (:method m_startup_1
+        :parameters (?v - vehicle)
+        :task (start_up ?v)
+        :precondition (and (EngineOn ?v))
+        :ordered-subtasks ( )
+    )
+
+
+    (:method m_turnon_0
+        :parameters (?v - vehicle)
+        :task (turn_on ?v)
+        :precondition (and (not (onlights ?v) ))
+        :ordered-subtasks (and (turnon ?v) )
+    )
+
+
+    (:method m_turnon_1
+        :parameters (?v - vehicle)
+        :task (turn_on ?v)
+        :precondition (and (onlights ?v) )
+        :ordered-subtasks ( )
+    )
+
+
+    (:method m_drive_1
+        :parameters (?v - vehicle ?l1 ?l2 ?l3 - loc)
+        :task (drive ?v ?l1 ?l2)
+        :precondition (and
+                       (fueled ?v)
+                       (in ?v ?l1)
+                       (connected ?l1 ?l3)
+                       )
+        :ordered-subtasks (and
+            (start_up ?v)
+            (turn_on ?v)
+            (move_step ?v ?l1 ?l3)
+            (drive ?v ?l3 ?l2)
+        )
+    )
+
+   (:method m_drive_2
+        :parameters (?v - vehicle ?l1 ?l2 - loc ?s - speed)
+        :task (drive ?v ?l1 ?l2)
+        :precondition (and
+                      (in ?v ?l2)
+                       )
+        :ordered-subtasks (and
+            (stop ?v ?s)
+        )
+    )
+
+    (:method move_step_0
+        :parameters (?v - vehicle ?l1 ?l2 - loc)
+        :task (move_step ?v ?l1 ?l2)
+        :precondition (and
+                       (connected ?l1 ?l2)
+                       (clearroadlong ?l1 ?l2)
+                       (not (badroad ?l1 ?l2))
+                        )
+        :ordered-subtasks (and
+            (accelerate_long ?v ?l1 ?l2)
+            )
+    )
+
+    (:method move_step_2
+        :parameters (?v - vehicle ?l1 ?l2 - loc)
+        :task (move_step ?v ?l1 ?l2)
+        :precondition (and
+                        (connected ?l1 ?l2)
+                        (clearroadshort ?l1 ?l2)
+                        (not (badroad ?l1 ?l2))
+                     )
+        :ordered-subtasks (and
+                 (accelerate_short ?v ?l1 ?l2)
+                 )
+    )
+
+    (:method move_step_3
+        :parameters (?v - vehicle ?l1 ?l2 - loc)
+        :task (move_step ?v ?l1 ?l2)
+        :precondition (and
+                        (connected ?l1 ?l2)
+                        (clearroadshortcut ?l1 ?l2)
+                        (not (badroad ?l1 ?l2))
+                    )
+        :ordered-subtasks (and
+                     (accelerate_shortcut ?v ?l1 ?l2)
+                     )
+    )
+
+
+   (:method move_step_1
+          :parameters (?v - vehicle ?l1 ?l2 - loc)
+          :task (move_step ?v ?l1 ?l2)
+          :precondition (and
+                         (connected ?l1 ?l2)
+                         (or (not (clearroad ?l1 ?l2))
+                             (badroad ?l1 ?l2) )
+                        )
+          :ordered-subtasks (and
+              (handle_incidents ?v ?l1 ?l2)
+              (handle_roadcond ?v ?l1 ?l2)
+              )
+    )
+
+
+    (:method handle_incidents_0
+             :parameters (?v - vehicle ?l1 ?l2 ?l3 - loc ?movinc - movingobs)
+             :task (handle_incidents ?v ?l1 ?l2)
+             :precondition (and
+                            (connected ?l1 ?l3)
+                            (connected ?l3 ?l2)
+                            (in-inc ?movinc ?l3)
+                             )
+             :ordered-subtasks (and
+                 (decelerate_incident ?v ?l1 ?l3)
+                 (brake ?v ?l3)
+                 (accelerate_incident ?v ?l3 ?l2)
+                 )
+    )
+
+
+
+    (:method handle_incidents_1
+            :parameters (?v - vehicle ?l1 ?l2 ?l3 - loc ?stillinc - stillobs)
+            :task (handle_incidents ?v ?l1 ?l2)
+            :precondition (and
+                                (connected ?l1 ?l3)
+                                (connected ?l3 ?l2)
+                                (in-inc ?stillinc ?l3)
+                                 )
+            :ordered-subtasks (and
+                     (decelerate_still_incident ?v ?l1 ?l3)
+                     (dodge_incident ?v ?l3 ?l2)
+                     (accelerate_still_incident ?v ?l3 ?l2)
+                     )
+    )
+
+
+
+    (:method handle_incidents_2
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :task (handle_incidents ?v ?l1 ?l2)
+            :precondition (clearroad ?l1 ?l2)
+
+            :ordered-subtasks ( )
+    )
+
+
+
+    (:method handle_roadcond_0
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :task (handle_roadcond ?v ?l1 ?l2)
+            :precondition (and (badroad ?l1 ?l2)  )
+            :ordered-subtasks (and
+                             (decelerate_bad_road ?v ?l1 ?l2)
+                            )
+    )
+
+
+    (:method handle_roadcond_1
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :task (handle_roadcond ?v ?l1 ?l2)
+            :precondition (and
+                             (badroad ?l1 ?l2)
+                          )
+            :ordered-subtasks (and
+                             (activate_esp ?v)
+                             (decelerate_after_esp ?v ?l1 ?l2)
+                               )
+    )
+
+
+    (:method handle_roadcond_2
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :task (handle_roadcond ?v ?l1 ?l2)
+            :precondition (and (badroad ?l1 ?l2)  )
+            :ordered-subtasks (and
+                                (activate_esp ?v)
+                                (accelerate_after_esp ?v ?l1 ?l2)
+                               )
+    )
+
+    (:method handle_roadcond_3
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :task (handle_roadcond ?v ?l1 ?l2)
+            :precondition (and
+                            (badroad ?l1 ?l2) )
+            :ordered-subtasks (and
+                                (accelerate_bad_road ?v ?l1 ?l2) )
+    )
+
+
+    (:method handle_roadcond_4
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :task (handle_roadcond ?v ?l1 ?l2)
+            :precondition (and
+                            (not (badroad ?l1 ?l2))
+                          )
+             :ordered-subtasks ( )
+    )
+
+
+    (:action startup
+            :parameters (?v - vehicle)
+            :precondition ()
+
+            :effect (and
+
+                 (EngineOn ?v)
+                 )
+
+            :costdist (or (1(0.000000000001)))
+    )
+
+    (:action turnon
+            :parameters (?v - vehicle)
+            :precondition ()
+
+            :effect (and (onlights ?v))
+            :costdist (or (1(0.000000000001)))
+    )
+
+
+    (:action accelerate_bad_road
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+            )
+            :effect (and (in ?v ?l2)
+                    (highspeed ?v)
+            )
+            :costdist (or (0.9(16)) (0.1(0.5)))
+    )
+
+    (:action accelerate_after_esp
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+                 )
+            :effect (and (in ?v ?l2)
+                         (highspeed ?v)
+                 )
+            :costdist (or (0.8(12)) (0.2(2)))
+    )
+
+    (:action decelerate_after_esp
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+                        )
+            :effect (and (in ?v ?l2)
+                                (not (highspeed ?v))
+                        )
+            :costdist (or (1(10)))
+     )
+
+
+      (:action decelerate_bad_road
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+               )
+            :effect (and (in ?v ?l2)
+                       (not (highspeed ?v))
+               )
+            :costdist (or (0.2(6)) (0.8(11)))
+    )
+
+    (:action decelerate_incident
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+                          )
+            :effect (and (in ?v ?l2)
+                                  (not (highspeed ?v))
+                          )
+            :costdist (or (0.1(1)) (0.9(3)))
+    )
+
+
+    (:action accelerate_incident
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+                 )
+            :effect (and (in ?v ?l2)
+                         (highspeed ?v)
+                 )
+            :costdist (or (0.8(1.5)) (0.2(4)))
+    )
+
+    (:action decelerate_still_incident
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+                                  )
+            :effect (and (in ?v ?l2)   (not (highspeed ?v)) )
+            :costdist (or (1(4)))
+    )
+
+
+    (:action accelerate_still_incident
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+                         )
+            :effect (and (in ?v ?l2)
+                                 (highspeed ?v)
+                         )
+            :costdist (or (1(1)))
+    )
+
+
+
+    (:action accelerate_long
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2))
+                                      )
+            :effect (and (in ?v ?l2) (highspeed ?v)  )
+            :costdist (or (1(4)))
+    )
+
+    (:action accelerate_short
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2)))
+            :effect (and (in ?v ?l2)(highspeed ?v) )
+            :costdist (or (0.2(6)) (0.8(2)))
+    )
+
+    (:action accelerate_shortcut
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (and (not (in ?v ?l2)) )
+            :effect (and (in ?v ?l2)(highspeed ?v) )
+            :costdist (or (0.1(8)) (0.9(2)))
+    )
+
+    (:action activate_esp
+            :parameters (?v - vehicle)
+            :precondition (and (not  (activated_esp ?v))
+               )
+            :effect (and
+                       (activated_esp ?v)
+               )
+            :costdist (or (1(0.000000000001)))
+    )
+
+
+
+    (:action stop
+            :parameters (?v - vehicle ?s - speed)
+            :precondition (
+                 )
+            :effect (
+
+                 )
+            :costdist (or (1(0.000000000001)))
+    )
+
+    (:action brake
+            :parameters (?v - vehicle ?l - loc)
+            :precondition (
+                    )
+            :effect (
+
+                    )
+            :costdist (or (0.1(3)) (0.9(0.5)))
+    )
+
+    (:action dodge_incident
+            :parameters (?v - vehicle ?l1 ?l2 - loc)
+            :precondition (
+                        )
+            :effect (   )
+            :costdist (or (1(0.4)))
+    )
+
+)

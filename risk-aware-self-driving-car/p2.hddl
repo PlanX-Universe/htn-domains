@@ -1,0 +1,90 @@
+(define 
+	(problem av-p)
+	(:domain av)
+
+;---------------- Facts -----------------------
+	(:objects
+		v0 - vehicle
+		s - loc
+		l1 - loc
+		l2 - loc
+		l3 - loc
+		l4 - loc
+		l5 - loc
+		l6 - loc
+		l7 - loc
+		l8 - loc
+		l9 - loc
+		l10 - loc
+		l11 - loc
+		e - loc
+		construction - stillobs
+		bottleneck - movingobs
+	)
+
+;--------------- Initial State -----------------
+	(:htn 
+		:parameters () 
+		:ordered-subtasks (and
+			(task1  (drive v0 s e))
+		)
+	)
+	(:init
+		(connected s l1)
+		(connected s l2)
+		(connected l2 l3)
+		(connected l1 l4)
+		(connected l1 l2)
+		(connected l2 l1)
+		(connected l4 l3)
+		(connected l3 l4)
+		(connected l4 l5)
+		(connected l3 l7)
+		(connected l3 l6)
+		(connected l6 l7)
+		(connected l5 l7)
+		(connected l7 l5)
+		(connected l5 l8)
+		(connected l8 e)
+		(connected l8 l10)
+		(connected l10 e)
+		(connected l7 l9)
+		(connected l9 e)
+		(connected l9 l11)
+		(connected l11 e)
+		(clearroadlong s l1)
+		(clearroad s l1)
+		(clearroadlong l1 l4)
+        (clearroad l1 l4)
+        (clearroadlong l5 l8)
+        (clearroad l5 l8)
+        (clearroadlong l4 l3)
+        (clearroad l4 l3)
+        (clearroadlong l3 l4)
+        (clearroad l3 l4)
+        (clearroadshort s l2)
+        (clearroad s l2)
+        (clearroadshort l1 l2)
+        (clearroad l1 l2)
+        (clearroadshort l2 l1)
+        (clearroad l2 l1)
+        (clearroadshort l5 l7)
+        (clearroad l5 l7)
+        (clearroad l7 l5)
+        (clearroadshort l7 l5)
+        (clearroadshort l7 l9)
+        (clearroad l7 l9)
+        (badroad l2 l3)
+        (clearroad l2 l3)
+        (badroad l4 l5)
+        (clearroad l4 l5)
+        (in-inc bottleneck l6)
+        (in-inc bottleneck l11)
+        (in-inc construction l10)
+        (fueled v0)
+        (in v0 s)
+
+	)
+
+
+)

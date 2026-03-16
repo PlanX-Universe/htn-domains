@@ -1,0 +1,188 @@
+(define 
+	(problem av-p)
+	(:domain av)
+
+;---------------- Facts -----------------------
+	(:objects
+		v0 - vehicle
+		s - loc
+		l1 - loc
+		l2 - loc
+		l3 - loc
+		l4 - loc
+		l5 - loc
+		l6 - loc
+		l7 - loc
+		l8 - loc
+		l9 - loc
+		l10 - loc
+		l11 - loc
+		l12 - loc
+		l13 - loc
+		l14 - loc
+		l15 - loc
+		l16 - loc
+		l17 - loc
+		l18 - loc
+		l19 - loc
+		l20 - loc
+		l21 - loc
+		l22 - loc
+		l23 - loc
+		l24 - loc
+		l25 - loc
+		l26 - loc
+		l27 -loc
+		l28 -loc
+		l29 - loc
+		l30 - loc
+		l31 - loc
+		e - loc
+		construction - stillobs
+		bottleneck - movingobs
+	)
+
+;--------------- Initial State -----------------
+	(:htn 
+		:parameters () 
+		:ordered-subtasks (and
+			(task1  (drive v0 s e))
+		)
+	)
+	(:init
+		(connected s l1)
+		(connected s l2)
+		(connected l1 l3)
+		(connected l1 l4)
+		(connected l4 l3)
+		(connected l3 l23)
+		(connected l3 l5)
+		(connected l23 l5)
+		(connected l1 l26)
+		(connected l26 l6)
+		(connected l5 l13)
+		(connected l5 l12)
+		(connected l12 l18)
+		(connected l12 l19)
+		(connected l19 l18)
+		(connected l18 l17)
+		(connected l17 l13)
+		(connected l1 l3)
+;		(connected l16 e)
+        (connected l16 l27)
+        (connected l16 l28)
+        (connected l28 l29)
+        (connected l28 e)
+        (connected l29 e)
+        (connected l27 l30)
+        (connected l30 l31)
+        (connected l31 e)
+
+		(connected l2 l8)
+		(connected l2 l7)
+		(connected l8 l10)
+		(connected l10 l8)
+		(connected l7 l10)
+		(connected l7 l24)
+		(connected l24 l10)
+		(connected l10 l11)
+;		(connected l6 l11)
+		(connected l6 l13)
+		(connected l13 l6)
+		(connected l13 l11)
+		(connected l11 l13)
+		(connected l11 l14)
+		(connected l10 l20)
+		(connected l20 l10)
+		(connected l20 l14)
+		(connected l14 l21)
+		(connected l21 l14)
+		(connected l13 l15)
+		(connected l15 l16)
+		(connected l17 l16)
+		(connected l21 l25)
+		(connected l21 l22)
+		(connected l22 l25)
+		(connected l25 e)
+        (clearroadlong s l2)
+        (clearroad s l2)
+;        (clearroadlong l5 l12)
+;        (clearroad l5 l12)
+        (clearroadlong l26 l6)
+        (clearroad l26 l6)
+        (clearroadlong l15 l16)
+        (clearroad l15 l16)
+        (clearroadlong l16 l28)
+        (clearroad l16 l28)
+        (clearroadlong l11 l14)
+        (clearroad l11 l14)
+        (clearroadlong l18 l17)
+        (clearroad l18 l17)
+        (clearroadshort l2 l7)
+        (clearroad l2 l7)
+        (clearroadshort s l1)
+        (clearroad s l1)
+ ;       (clearroadshort l16 e)
+ ;       (clearroad l16 e)
+        (clearroadshort l16 l27)
+        (clearroad l16 l27)
+        (clearroadshort l17 l16)
+        (clearroad l17 l16)
+        (clearroadshort l5 l13)
+        (clearroad l5 l13)
+        (clearroadshort l13 l17)
+        (clearroad l13 l17)
+        (clearroadshort l25 e)
+        (clearroad l25 e)
+        (clearroadshort l20 l24)
+        (clearroad l20 l24)
+;        (clearroadshort l6 l11)
+;        (clearroad l6 l11)
+        (clearroadshort l5 l12)
+        (clearroadshort l5 l12)
+        (clearroadshortcut l10 l20)
+        (clearroad l10 l20)
+        (clearroadshortcut l8 l10)
+        (clearroad l8 l10)
+        (clearroadshortcut l14 l21)
+        (clearroad l14 l21)
+        (clearroadshortcut l11 l13)
+        (clearroad l11 l13)
+        (clearroadshortcut l6 l13)
+        (clearroad l6 l13)
+
+        (clearroadshortcut l20 l10)
+        (clearroad l20 l10)
+        (clearroadshortcut l10 l8)
+        (clearroad l10 l8)
+        (clearroadshortcut l21 l14)
+        (clearroad l21 l14)
+        (clearroadshortcut l13 l11)
+        (clearroad l13 l11)
+        (clearroadshortcut l13 l6)
+        (clearroad l13 l6)
+
+        (badroad l10 l11)
+        (clearroad l10 l11)
+        (badroad l1 l26)
+        (clearroad l1 l26)
+        (badroad l13 l15)
+        (clearroad l13 l15)
+        (badroad l31 e)
+        (clearroad l31 e)
+        (in-inc bottleneck l30)
+        (in-inc bottleneck l24)
+        (in-inc bottleneck l23)
+        (in-inc bottleneck l22)
+        (in-inc construction l29)
+        (in-inc construction l4)
+        (in-inc construction l9)
+        (in-inc construction l19)
+
+        (fueled v0)
+        (in v0 s)
+
+	)
+
+
+)

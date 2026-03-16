@@ -127,7 +127,6 @@
 		)
 		:constraints (and
 			(not (= ?i2 ?i1))
-			;---Ebaa
 			 (not (= ?i2 ?i3))
 		)
 	)
@@ -146,7 +145,6 @@
 		)
 		:constraints (and
 			(not (= ?i2 ?i1))
-			;---Ebaa
             (not (= ?i2 ?i3))
 		)
 	)

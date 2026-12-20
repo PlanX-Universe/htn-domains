@@ -1,0 +1,61 @@
+(define (problem BW-rand-15)
+  (:domain blocksworld-ext)
+
+  (:requirements :strips :typing)
+
+  (:objects
+ b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 - block
+  )
+
+  (:init
+
+(handempty)
+(on b1 b14)
+(on b2 b6)
+(on b3 b4)
+(on b4 b2)
+(on b5 b11)
+(on b6 b9)
+(on b7 b1)
+(ontable b8)
+(on b9 b8)
+(ontable b10)
+(ontable b11)
+(on b12 b13)
+(on b13 b10)
+(ontable b14)
+(on b15 b7)
+(clear b3)
+(clear b5)
+(clear b12)
+(clear b15)
+
+  )
+
+  (:goal-tasks (sequence
+    (do_put_on b14 b7)
+    (do_put_on b15 b14)
+    (do_put_on b5 b15)
+    (do_put_on b1 b5)
+    (do_put_on b8 b1)
+    (do_put_on b2 b13)
+    (do_put_on b9 b2)
+    (do_put_on b12 b6)
+    (do_put_on b3 b12)
+    (do_put_on b4 b3)
+    (do_put_on b11 b4)
+    (do_put_on b10 b11)
+     ; goal checks compiled from the HDDL state goal
+     (bk-goal-on b1 b5)
+     (bk-goal-on b2 b13)
+     (bk-goal-on b3 b12)
+     (bk-goal-on b4 b3)
+     (bk-goal-on b5 b15)
+     (bk-goal-on b8 b1)
+     (bk-goal-on b9 b2)
+     (bk-goal-on b10 b11)
+     (bk-goal-on b11 b4)
+     (bk-goal-on b12 b6)
+     (bk-goal-on b14 b7)
+     ))
+)

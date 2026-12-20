@@ -1,0 +1,53 @@
+(define (problem BW-rand-11)
+  (:domain blocksworld)
+
+  (:requirements :strips :typing)
+
+  (:objects
+ b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 - block
+  )
+
+  (:init
+
+(handempty)
+(ontable b1)
+(on b2 b9)
+(on b3 b10)
+(on b4 b5)
+(ontable b5)
+(on b6 b11)
+(on b7 b6)
+(on b8 b3)
+(on b9 b4)
+(on b10 b1)
+(on b11 b8)
+(clear b2)
+(clear b7)
+
+  )
+
+  (:goal-tasks (sequence
+    (do_put_on b10 b6)
+    (do_put_on b5 b10)
+    (do_put_on b2 b5)
+    (do_put_on b9 b2)
+    (do_put_on b1 b9)
+    (do_put_on b11 b1)
+    (do_put_on b10 b6)
+    (do_put_on b5 b10)
+    (do_put_on b2 b5)
+    (do_put_on b9 b2)
+    (do_put_on b1 b9)
+    (do_put_on b11 b1)
+    (do_put_on b4 b11)
+    (do_put_on b7 b4)
+     ; goal checks compiled from the HDDL state goal
+     (bk-goal-on b1 b9)
+     (bk-goal-on b2 b5)
+     (bk-goal-on b4 b11)
+     (bk-goal-on b5 b10)
+     (bk-goal-on b7 b4)
+     (bk-goal-on b9 b2)
+     (bk-goal-on b10 b6)
+     ))
+)

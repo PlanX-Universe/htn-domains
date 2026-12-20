@@ -1,0 +1,30 @@
+(define (problem pfile)
+ (:domain transport)
+ (:requirements)
+ (:objects
+     capacity_0 capacity_1 - capacity_number
+     package_0 package_1 package_2 package_3 - package
+     city_loc_0 city_loc_1 city_loc_2 - location
+     truck_0 - vehicle
+ )
+ (:init
+     (capacity_predecessor capacity_0 capacity_1)
+     (road city_loc_0 city_loc_1)
+     (road city_loc_1 city_loc_0)
+     (road city_loc_1 city_loc_2)
+     (road city_loc_2 city_loc_1)
+     (at package_0 city_loc_0)
+     (at package_1 city_loc_0)
+     (at package_2 city_loc_2)
+     (at package_3 city_loc_0)
+     (at truck_0 city_loc_2)
+     (capacity truck_0 capacity_1)
+ )
+ (:goal-tasks (sequence
+     (deliver package_0 city_loc_1)
+     (deliver package_1 city_loc_2)
+     (deliver package_2 city_loc_1)
+     (deliver package_3 city_loc_2)
+     )
+ )
+)

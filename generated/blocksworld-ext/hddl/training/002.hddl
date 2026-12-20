@@ -1,0 +1,42 @@
+(define (problem blocks_world_problem)
+ (:domain blocksworld-ext)
+ (:objects
+  b006 - block
+  b002 - block
+  b001 - block
+  b003 - block
+  b004 - block
+  b005 - block
+  b007 - block
+  b008 - block
+  b000 - block
+ )
+ (:htn
+  :parameters ()
+  :ordered-subtasks (and
+   (task0 (do_put_on b005 b001))
+   (task1 (do_put_on b002 b004))
+   (task2 (do_put_on b003 b002))
+   (task3 (do_put_on b000 b003))
+   (task4 (do_put_on b007 b000))
+   (task5 (do_put_on b008 b007))
+   (task6 (do_put_on b006 b008))
+  )
+ )
+ (:init
+  (ontable b006)
+  (on b002 b006)
+  (on b001 b002)
+  (clear b001)
+  (ontable b003)
+  (clear b003)
+  (ontable b004)
+  (clear b004)
+  (ontable b005)
+  (on b007 b005)
+  (on b008 b007)
+  (on b000 b008)
+  (clear b000)
+  (handempty)
+ )
+)

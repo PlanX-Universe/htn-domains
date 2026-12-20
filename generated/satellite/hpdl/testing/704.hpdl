@@ -1,0 +1,56 @@
+(define (problem problem_704)
+ (:domain satellite)
+ (:requirements :typing)
+ (:objects
+     sat000 - satellite
+     sat001 - satellite
+     sat002 - satellite
+     dir000 - direction
+     dir001 - direction
+     dir002 - direction
+     mode000 - mode
+     mode001 - mode
+     mode002 - mode
+     mode003 - mode
+     inst000-000 - instrument
+     inst001-000 - instrument
+     inst002-000 - instrument
+     inst002-001 - instrument
+     inst002-002 - instrument
+     inst002-003 - instrument
+ )
+ (:init
+     (pointing sat000 dir002)
+     (pointing sat001 dir001)
+     (pointing sat002 dir000)
+     (power_avail sat000)
+     (power_avail sat001)
+     (power_avail sat002)
+     (on_board inst000-000 sat000)
+     (on_board inst001-000 sat001)
+     (on_board inst002-000 sat002)
+     (on_board inst002-001 sat002)
+     (on_board inst002-002 sat002)
+     (on_board inst002-003 sat002)
+     (supports inst000-000 mode000)
+     (supports inst001-000 mode001)
+     (supports inst002-000 mode002)
+     (supports inst002-001 mode003)
+     (supports inst002-002 mode001)
+     (supports inst002-003 mode002)
+     (calibration_target inst000-000 dir002)
+     (calibration_target inst001-000 dir000)
+     (calibration_target inst002-000 dir001)
+     (calibration_target inst002-001 dir002)
+     (calibration_target inst002-002 dir000)
+     (calibration_target inst002-003 dir001)
+ )
+ (:goal-tasks (sequence
+     (do_mission dir001 mode002)
+     (do_mission dir002 mode002)
+     (do_mission dir001 mode000)
+     (do_mission dir002 mode001)
+     (do_mission dir000 mode002)
+     )
+ )
+)

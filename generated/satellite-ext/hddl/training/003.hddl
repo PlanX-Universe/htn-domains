@@ -1,0 +1,55 @@
+(define (problem problem_003)
+ (:domain satellite-ext)
+ (:objects
+  sat000 - satellite
+  sat001 - satellite
+  dir000 - direction
+  dir001 - direction
+  dir002 - direction
+  mode000 - mode
+  mode001 - mode
+  mode002 - mode
+  mode003 - mode
+  mode004 - mode
+  inst000-000 - instrument
+  inst000-001 - instrument
+  inst000-002 - instrument
+  inst000-003 - instrument
+  inst001-000 - instrument
+  inst001-001 - instrument
+ )
+ (:htn
+  :parameters ()
+  :ordered-subtasks (and
+   (task0 (do_mission dir001 mode002))
+   (task1 (do_mission dir000 mode003))
+   (task2 (do_mission dir001 mode001))
+   (task3 (do_mission dir001 mode000))
+   (task4 (do_mission dir002 mode002))
+  )
+ )
+ (:init
+  (pointing sat000 dir000)
+  (pointing sat001 dir002)
+  (power_avail sat000)
+  (power_avail sat001)
+  (on_board inst000-000 sat000)
+  (on_board inst000-001 sat000)
+  (on_board inst000-002 sat000)
+  (on_board inst000-003 sat000)
+  (on_board inst001-000 sat001)
+  (on_board inst001-001 sat001)
+  (supports inst000-000 mode004)
+  (supports inst000-001 mode000)
+  (supports inst000-002 mode003)
+  (supports inst000-003 mode002)
+  (supports inst001-000 mode001)
+  (supports inst001-001 mode000)
+  (calibration_target inst000-000 dir000)
+  (calibration_target inst000-001 dir001)
+  (calibration_target inst000-002 dir001)
+  (calibration_target inst000-003 dir001)
+  (calibration_target inst001-000 dir002)
+  (calibration_target inst001-001 dir002)
+ )
+)

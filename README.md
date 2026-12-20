@@ -18,6 +18,7 @@ more level: `realistic/risk-aware/<domain>/<language>/...`.
 | `realistic` | `cafeteria` and `deployment` (HPDL), and `risk-aware` with `satellite` and `self-driving-car` (HDDL). |
 | `ipc` | Blocksworld, Rover, Satellite and Transport in HPDL. They are translations of the total-order domains of the [IPC 2020 HTN track](https://github.com/panda-planner-dev/ipc2020-domains), which the [IPC 2023 HTN track](https://github.com/ipc2023-htn/ipc2023-domains) reuses (Blocksworld-GTOHP, Rover-GTOHP, Satellite-GTOHP and Transport). The IPC domains and problems in HDDL are in those repositories. |
 | `ipc-extended` | The four IPC domains in HPDL and HDDL with additional methods. All methods of the IPC domain are kept, and the added methods, named `e<n>_<task>`, are placed after the methods of their task. Blocksworld adds 2 methods (8 to 10), Rover 2 (16 to 18), Satellite 5 (10 to 15) and Transport 3 (6 to 9). The method `e2_do_clear` of Blocksworld also allows plans that the IPC domain cannot produce. `rover-with-alternatives` (HDDL, domain only) is a different extension of Rover: it adds a `drone` type and drone actions. |
+| `generated` | A sample of generated problems for the IPC domains and their extended versions, for testing and machine learning, with the scripts that generate or convert them. See `generated/README.md`. |
 
 ## Sources
 

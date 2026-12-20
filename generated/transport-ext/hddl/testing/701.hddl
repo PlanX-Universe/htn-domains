@@ -1,0 +1,36 @@
+(define (problem pfile)
+ (:domain transport-ext)
+ (:objects
+  capacity_0 - capacity_number
+  capacity_1 - capacity_number
+  package_0 - package
+  city_loc_0 - location
+  city_loc_1 - location
+  city_loc_2 - location
+  city_loc_3 - location
+  truck_0 - vehicle
+  truck_1 - vehicle
+ )
+ (:htn
+  :parameters ()
+  :ordered-subtasks (and
+   (task0 (deliver package_0 city_loc_0))
+  )
+ )
+ (:init
+  (capacity_predecessor capacity_0 capacity_1)
+  (road city_loc_0 city_loc_2)
+  (road city_loc_0 city_loc_3)
+  (road city_loc_1 city_loc_3)
+  (road city_loc_2 city_loc_0)
+  (road city_loc_2 city_loc_3)
+  (road city_loc_3 city_loc_0)
+  (road city_loc_3 city_loc_1)
+  (road city_loc_3 city_loc_2)
+  (at package_0 city_loc_3)
+  (at truck_0 city_loc_0)
+  (capacity truck_0 capacity_1)
+  (at truck_1 city_loc_1)
+  (capacity truck_1 capacity_1)
+ )
+)

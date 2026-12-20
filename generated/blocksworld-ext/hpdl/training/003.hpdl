@@ -1,0 +1,41 @@
+(define (problem blocks_world_problem)
+  (:domain blocksworld-ext)
+  (:requirements :strips :typing)
+  (:objects
+    b006 - block
+    b007 - block
+    b005 - block
+    b009 - block
+    b001 - block
+    b004 - block
+    b000 - block
+    b008 - block
+    b003 - block
+    b002 - block
+  )
+  (:init
+    (ontable b006)
+    (on b007 b006)
+    (clear b007)
+    (ontable b005)
+    (on b009 b005)
+    (on b001 b009)
+    (clear b001)
+    (ontable b004)
+    (on b000 b004)
+    (on b008 b000)
+    (on b003 b008)
+    (on b002 b003)
+    (clear b002)
+    (handempty)
+  )
+  (:goal-tasks (sequence
+    (do_put_on b000 b006)
+    (do_put_on b004 b000)
+    (do_put_on b003 b004)
+    (do_put_on b001 b008)
+    (do_put_on b005 b001)
+    (do_put_on b002 b005)
+    (do_put_on b009 b007)
+  ))
+)
